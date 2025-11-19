@@ -1,0 +1,35 @@
+# Maintainer: Bruno Goncalves <bigbruno@gmail.com>
+
+pkgname=auto-unlock-pacman-git
+pkgver=$(date +%y.%m.%d)
+pkgrel=$(date +%H%M)
+arch=('any')
+license=('GPL')
+url="https://github.com/biglinux/auto-unlock-pacman"
+pkgdesc="Fixes to prevent problem with pacman lock and keys"
+source=("git+https://github.com/biglinux/auto-unlock-pacman.git")
+md5sums=(SKIP)
+
+package() {
+    pkgnameorig=auto-unlock-pacman
+    # Verify default folder
+    if [ -d "${srcdir}/${pkgnameorig}/${pkgnameorig}" ]; then
+        InternalDir="${srcdir}/${pkgnameorig}/${pkgnameorig}"
+    else
+        InternalDir="${srcdir}/${pkgnameorig}"
+    fi
+
+
+    # Copy files
+    if [ -d "${InternalDir}/usr" ]; then
+        cp -r "${InternalDir}/usr" "${pkgdir}/"
+    fi
+
+    if [ -d "${InternalDir}/etc" ]; then
+        cp -r "${InternalDir}/etc" "${pkgdir}/"
+    fi
+
+    if [ -d "${InternalDir}/opt" ]; then
+        cp -r "${InternalDir}/opt" "${pkgdir}/"
+    fi
+}

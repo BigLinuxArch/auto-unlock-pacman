@@ -1,0 +1,9 @@
+[Unit]
+After=pacman-init.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pacman-fix-keys
+
+[Install]
+WantedBy=multi-user.target
