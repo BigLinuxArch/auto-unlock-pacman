@@ -1,13 +1,13 @@
 # Maintainer: Bruno Goncalves <bigbruno@gmail.com>
 
 pkgname=auto-unlock-pacman-git
-pkgver=$(date +%y.%m.%d)
-pkgrel=$(date +%H%M)
+pkgver=
+pkgrel=
 arch=('any')
 license=('GPL')
 url="https://github.com/biglinux/auto-unlock-pacman"
 pkgdesc="Fixes to prevent problem with pacman lock and keys"
-source=("git+https://github.com/biglinux/auto-unlock-pacman.git")
+source=("git+https://github.com/biglinux/auto-unlock-pacman.git#branch=stable-2025-01-01_21-18")
 md5sums=(SKIP)
 
 package() {
